@@ -122,7 +122,6 @@ python -c "from django.core.management.utils import get_random_secret_key as k; 
 - There is no login rate limiting yet. Add `django-axes` or similar before a public launch.
 - Buyers and sellers arrange payment and meeting themselves. The site only connects them.
 - The "Popular on Campus" slider and the ticker on the home page are static sample content.
+  
 
-## Team
-
-3rd Year Information Technology students, Government Engineering College Bhavnagar.
+3rd Year Information Technology student, Government Engineering College Bhavnagar.
