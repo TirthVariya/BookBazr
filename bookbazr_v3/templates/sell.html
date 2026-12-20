@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit Listing{% else %}Sell a Book{% endif %} | BookBazr{% endblock %}
+{% block content %}
+
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h1>{% if editing %}Edit Your Listing{% else %}List Your Book{% endif %}</h1>
+            <p>{% if editing %}Update the details below.{% else %}Fill in the details below and your book will be visible to all students immediately.{% endif %}</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="book-form" novalidate>
+            {% csrf_token %}
+            {% for e in form.non_field_errors %}<p class="field-error" role="alert">{{ e }}</p>{% endfor %}
+
+            <div class="form-row">
+                {% include '_field.html' with field=form.title %}
+                {% include '_field.html' with field=form.author %}
+            </div>
+            <div class="form-row">
+                {% include '_field.html' with field=form.subject %}
+                {% include '_field.html' with field=form.condition %}
+            </div>
+            <div class="form-row">
+                {% include '_field.html' with field=form.price %}
+                {% include '_field.html' with field=form.contact label="Contact (Email or Phone)" %}
+            </div>
+            {% include '_field.html' with field=form.description full=True %}
+            {% include '_field.html' with field=form.image full=True hint="Optional but helps buyers. Max 5MB." %}
+
+            <button type="submit" class="btn-submit">{% if editing %}Save Changes{% else %}Post Listing{% endif %}</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | BookBazr{% endblock %}
+{% block content %}
+<section class="form-page"><div class="empty-state">
+  <div class="empty-icon" aria-hidden="true">📭</div>
+  <h1 class="err-title">404 — Page not found</h1>
+  <p>That page isn't on our shelves. <a href="{% url 'home' %}">Back to browsing</a>.</p>
+</div></section>
+{% endblock %}

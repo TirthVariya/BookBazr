@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Sign In | BookBazr{% endblock %}
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <span class="auth-crest" aria-hidden="true">✦ ✦ ✦</span>
+            <div class="auth-title">BookBazr</div>
+            <p class="auth-subtitle">Student Textbook Marketplace &mdash; GEC Bhavnagar</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+            <button id="tab-in" class="auth-tab {% if active_tab == 'in' %}active{% endif %}" type="button" role="tab" aria-controls="form-in" aria-selected="{% if active_tab == 'in' %}true{% else %}false{% endif %}">Sign In</button>
+            <button id="tab-up" class="auth-tab {% if active_tab == 'up' %}active{% endif %}" type="button" role="tab" aria-controls="form-up" aria-selected="{% if active_tab == 'up' %}true{% else %}false{% endif %}">Register</button>
+        </div>
+
+        <div class="auth-form-wrap">
+            <form method="post" id="form-in" class="auth-form {% if active_tab == 'in' %}active{% endif %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="signin">
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="form-group">
+                    <label for="in-email">Email Address</label>
+                    <input id="in-email" type="email" name="email" placeholder="your@email.com" required autocomplete="email" value="{% if active_tab == 'in' %}{{ form_data.email }}{% endif %}">
+                </div>
+                <div class="form-group">
+                    <label for="in-pw">Password</label>
+                    <input id="in-pw" type="password" name="password" placeholder="Your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+
+            <form method="post" id="form-up" class="auth-form {% if active_tab == 'up' %}active{% endif %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="signup">
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="form-group">
+                    <label for="up-name">Full Name</label>
+                    <input id="up-name" type="text" name="name" placeholder="Your full name" required autocomplete="name" maxlength="150" value="{{ form_data.name }}">
+                </div>
+                <div class="form-group">
+                    <label for="up-email">Email Address</label>
+                    <input id="up-email" type="email" name="email" placeholder="your@email.com" required autocomplete="email" value="{% if active_tab == 'up' %}{{ form_data.email }}{% endif %}">
+                </div>
+                <div class="form-group">
+                    <label for="up-pw">Password <span class="required" aria-hidden="true">*</span></label>
+                    <input id="up-pw" type="password" name="password" placeholder="Minimum 8 characters" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="up-pw2">Confirm Password</label>
+                    <input id="up-pw2" type="password" name="confirm_password" placeholder="Repeat password" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  const tabs = {in: document.getElementById('tab-in'), up: document.getElementById('tab-up')};
+  const forms = {in: document.getElementById('form-in'), up: document.getElementById('form-up')};
+  function show(k) {
+    for (const key in tabs) {
+      const on = key === k;
+      tabs[key].classList.toggle('active', on);
+      tabs[key].setAttribute('aria-selected', on);
+      forms[key].classList.toggle('active', on);
+    }
+  }
+  tabs.in.addEventListener('click', () => show('in'));
+  tabs.up.addEventListener('click', () => show('up'));
+  if (new URLSearchParams(location.search).get('tab') === 'up') show('up');
+})();
+</script>
+{% endblock %}

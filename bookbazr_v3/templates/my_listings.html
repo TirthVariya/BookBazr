@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Listings | BookBazr{% endblock %}
+{% block content %}
+
+<section class="my-listings-page">
+    <div class="section-header">
+        <h1>My Listings</h1>
+        <a href="{% url 'sell' %}" class="btn-primary">+ Add New Book</a>
+    </div>
+
+    <h2 class="sub-section-title">Books I'm Selling</h2>
+    {% if books %}
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card {% if not book.is_available %}sold-out{% endif %}">
+            <div class="book-img-wrap">
+                {% if book.image %}
+                <img loading="lazy" src="{{ book.image.url }}" alt="Cover of {{ book.title }}">
+                {% else %}
+                <div class="book-img-placeholder">📖</div>
+                {% endif %}
+                {% if not book.is_available %}
+                <span class="sold-overlay">Sold</span>
+                {% else %}
+                <span class="condition-badge condition-{{ book.condition }}">{{ book.get_condition_display }}</span>
+                {% endif %}
+            </div>
+            <div class="book-card-body">
+                <span class="book-subject">{{ book.get_subject_display }}</span>
+                <h3>{{ book.title }}</h3>
+                <p class="book-author">by {{ book.author }}</p>
+                <div class="book-footer">
+                    <span class="book-price">₹{{ book.price|floatformat:0 }}</span>
+                </div>
+                <div class="listing-actions">
+                    <a href="{% url 'edit_book' book.id %}" class="btn-action btn-edit">Edit</a>
+                    {% if book.is_available %}
+                    <form method="post" action="{% url 'mark_sold' book.id %}" onsubmit="return confirm('Mark this book as sold?')">{% csrf_token %}<button type="submit" class="btn-action btn-sold">Mark Sold</button></form>
+                    {% else %}
+                    <form method="post" action="{% url 'relist_book' book.id %}">{% csrf_token %}<button type="submit" class="btn-action btn-sold">Relist</button></form>
+                    {% endif %}
+                    <form method="post" action="{% url 'delete_book' book.id %}" onsubmit="return confirm('Delete this listing permanently?')">{% csrf_token %}<button type="submit" class="btn-action btn-delete">Delete</button></form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>No books listed yet</h3>
+        <p><a href="{% url 'sell' %}">List your first book</a> to start selling.</p>
+    </div>
+    {% endif %}
+
+    <h2 class="sub-section-title sub-section-gap">My Book Requests</h2>
+    {% if requests %}
+    <div class="req-grid">
+        {% for rq in requests %}
+        <div class="req-card">
+            <div class="req-card-top">
+                <span class="book-subject">{{ rq.get_subject_display }}</span>
+                {% if rq.is_fulfilled %}
+                <span class="badge-fulfilled">Fulfilled</span>
+                {% endif %}
+            </div>
+            <h3>{{ rq.title }}</h3>
+            {% if rq.author %}<p class="book-author">by {{ rq.author }}</p>{% endif %}
+            <small class="req-date">Posted {{ rq.created_at|timesince }} ago</small>
+            <div class="listing-actions">
+                {% if not rq.is_fulfilled %}
+                <form method="post" action="{% url 'fulfill_request' rq.id %}">{% csrf_token %}<button type="submit" class="btn-action btn-sold">Mark Found</button></form>
+                {% endif %}
+                <form method="post" action="{% url 'delete_request' rq.id %}" onsubmit="return confirm('Delete this request?')">{% csrf_token %}<button type="submit" class="btn-action btn-delete">Delete</button></form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>No requests posted</h3>
+        <p><a href="{% url 'request' %}">Post a request</a> if you're looking for a book.</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

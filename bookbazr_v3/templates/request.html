@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Wanted Books | BookBazr{% endblock %}
+{% block content %}
+
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h1>Looking for a Book?</h1>
+            <p>Post a request and let other students with that book find you.</p>
+        </div>
+
+        <form method="post" class="book-form" novalidate>
+            {% csrf_token %}
+            {% if not user.is_authenticated %}<p class="form-note">You'll be asked to sign in when you post.</p>{% endif %}
+            {% for e in form.non_field_errors %}<p class="field-error" role="alert">{{ e }}</p>{% endfor %}
+
+            <div class="form-row">
+                {% include '_field.html' with field=form.title %}
+                {% include '_field.html' with field=form.author %}
+            </div>
+            <div class="form-row">
+                {% include '_field.html' with field=form.subject %}
+                {% include '_field.html' with field=form.max_price %}
+            </div>
+            {% include '_field.html' with field=form.contact full=True %}
+            {% include '_field.html' with field=form.description full=True %}
+
+            <button type="submit" class="btn-submit">Post Request</button>
+        </form>
+    </div>
+</section>
+
+<!-- Request list -->
+<section class="req-list-section" id="requests">
+    <div class="section-header">
+        <h2>Books Students Are Looking For</h2>
+        <p>{{ page.paginator.count }} active request{{ page.paginator.count|pluralize }}</p>
+    </div>
+
+    {% if book_requests %}
+    <div class="req-grid">
+        {% for rq in book_requests %}
+        <div class="req-card">
+            <div class="req-card-top">
+                <span class="book-subject">{{ rq.get_subject_display }}</span>
+                {% if rq.max_price %}
+                <span class="req-budget">Budget: ₹{{ rq.max_price|floatformat:0 }}</span>
+                {% endif %}
+            </div>
+            <h3>{{ rq.title }}</h3>
+            {% if rq.author %}<p class="book-author">by {{ rq.author }}</p>{% endif %}
+            {% if rq.description %}<p class="req-desc">{{ rq.description }}</p>{% endif %}
+            <div class="req-footer">
+                <span class="req-user"><span aria-hidden="true">👤</span> {{ rq.user.first_name|default:rq.user.username }}</span>
+                {% if rq.contact_href %}
+                <a class="contact-btn" href="{{ rq.contact_href }}">Respond</a>
+                {% endif %}
+            </div>
+            <small class="req-date">{{ rq.created_at|timesince }} ago</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% include '_pagination.html' with anchor='requests' %}
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>No active requests yet</h3>
+        <p>Be the first to post a book request!</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}
