@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About | BookBazr{% endblock %}
+{% block content %}
+
+<section class="about-page">
+    <div class="about-hero">
+        <h1>About BookBazr</h1>
+        <p class="hero-sub">A student-built platform for students — making textbooks affordable and accessible at GEC Bhavnagar.</p>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <div class="about-icon">💡</div>
+            <h2>The Problem</h2>
+            <p>Textbooks are expensive, and buying new every semester is a burden most students face. Meanwhile, seniors often have the exact books juniors need — but there's no easy way to connect them.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">🛒</div>
+            <h2>The Solution</h2>
+            <p>BookBazr is a peer-to-peer marketplace built specifically for our college. Students can list books they no longer need, and find the ones they do — directly, with no middlemen and no fees.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">🌱</div>
+            <h2>The Impact</h2>
+            <p>Every book reused is money saved and paper waste avoided. We believe education should be affordable, and that sustainability starts on campus.</p>
+        </div>
+    </div>
+
+    <div class="about-info">
+        <h2>Project Information</h2>
+        <table class="about-table">
+            <tr><td>Project</td><td><strong>BookBazr</strong></td></tr>
+            <tr><td>College</td><td>Government Engineering College Bhavnagar</td></tr>
+            <tr><td>Team</td><td>3rd Year Information Technology Students</td></tr>
+            <tr><td>Built with</td><td>Python · Django · SQLite</td></tr>
+        </table>
+    </div>
+
+    <div class="about-mission">
+        <h2>Our Mission</h2>
+        <ul>
+            <li>Make textbooks accessible and affordable for every student</li>
+            <li>Enable easy buying and selling directly between peers</li>
+            <li>Encourage sustainable reuse of academic materials</li>
+            <li>Build technology that solves real problems on campus</li>
+        </ul>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,363 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BookBazr — Student Book Marketplace{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== HERO SLIDER ===================== -->
+<div class="hero-slider" id="heroSlider">
+  <div class="slide slide-1 active">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-eyebrow">GEC Bhavnagar · Student Marketplace</span>
+      <h1 class="slide-heading">Find textbooks at<br><em>student prices</em></h1>
+      <p>Buy, sell, and swap directly with your college peers.</p>
+      <div class="slide-btns">
+        <a href="#books" class="btn-primary slide-cta">Browse Books</a>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}" class="btn-ghost-white">Sign Up Free</a>
+        {% else %}
+        <a href="{% url 'sell' %}" class="btn-ghost-white">+ List a Book</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-2">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-eyebrow">100% Peer-to-Peer</span>
+      <h1 class="slide-heading">Your books deserve<br><em>a second life</em></h1>
+      <p>List your used textbooks in under 2 minutes. No fees, no middlemen.</p>
+      <div class="slide-btns">
+        <a href="{% url 'sell' %}" class="btn-primary slide-cta">Sell a Book</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-3">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-eyebrow">Can't find it? Request it.</span>
+      <h1 class="slide-heading">Someone has the book<br><em>you need</em></h1>
+      <p>Post a wanted request and let sellers come to you.</p>
+      <div class="slide-btns">
+        <a href="{% url 'request' %}" class="btn-primary slide-cta">Post a Request</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="slider-btn slider-prev" id="sliderPrev">&#8592;</button>
+  <button class="slider-btn slider-next" id="sliderNext">&#8594;</button>
+  <div class="slider-dots" id="sliderDots">
+    <button class="dot active" data-index="0"></button>
+    <button class="dot" data-index="1"></button>
+    <button class="dot" data-index="2"></button>
+  </div>
+</div>
+
+<!-- ===================== ANIMATED STATS ===================== -->
+<div class="stats-bar" id="statsBar">
+  <div class="stat-item">
+    <span class="stat-num" data-target="{{ stats.total_books }}">0</span>
+    <span class="stat-label">📚 Books Listed</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="{{ stats.total_users }}">0</span>
+    <span class="stat-label">👨‍🎓 Students</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="{{ stats.total_requests }}">0</span>
+    <span class="stat-label">📋 Books Wanted</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="100">0</span><span class="stat-num-suffix">%</span>
+    <span class="stat-label">💸 Free to Use</span>
+  </div>
+</div>
+
+<!-- ===================== FEATURED CATEGORIES ===================== -->
+<section class="categories-section reveal">
+  <div class="section-header">
+    <h2>Browse by Subject</h2>
+    <p>Tap a subject to filter books instantly</p>
+  </div>
+  <div class="category-scroll">
+    <a href="/?subject=all" class="cat-chip {% if subject == 'all' %}active{% endif %}">🔖 All</a>
+    <a href="/?subject=engineering" class="cat-chip {% if subject == 'engineering' %}active{% endif %}">⚙️ Engineering</a>
+    <a href="/?subject=computer_science" class="cat-chip {% if subject == 'computer_science' %}active{% endif %}">💻 CS</a>
+    <a href="/?subject=mathematics" class="cat-chip {% if subject == 'mathematics' %}active{% endif %}">📐 Maths</a>
+    <a href="/?subject=science" class="cat-chip {% if subject == 'science' %}active{% endif %}">🔬 Science</a>
+    <a href="/?subject=business" class="cat-chip {% if subject == 'business' %}active{% endif %}">💼 Business</a>
+    <a href="/?subject=arts" class="cat-chip {% if subject == 'arts' %}active{% endif %}">🎨 Arts</a>
+    <a href="/?subject=history" class="cat-chip {% if subject == 'history' %}active{% endif %}">📜 History</a>
+  </div>
+</section>
+
+<!-- ===================== FEATURED STATIC BOOKS SLIDER ===================== -->
+<section class="featured-section reveal">
+  <div class="section-header">
+    <h2>Popular on Campus</h2>
+    <p>Textbooks students are searching for right now</p>
+  </div>
+
+  <div class="featured-track-wrap">
+    <button class="feat-arrow feat-prev" id="featPrev">&#8249;</button>
+    <div class="featured-track-outer">
+      <div class="featured-track" id="featuredTrack">
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/computer networks.jpg' %}" alt="Computer Networks"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Computer Science</span>
+            <h3>Computer Networks</h3>
+            <p class="feat-author">Forouzan</p>
+            <span class="feat-tag">Highly Sought</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/data science.jpg' %}" alt="Data Science"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Computer Science</span>
+            <h3>Data Science Handbook</h3>
+            <p class="feat-author">Various</p>
+            <span class="feat-tag">Trending</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/maths.jpg' %}" alt="Maths"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Mathematics</span>
+            <h3>Advanced Mathematics</h3>
+            <p class="feat-author">B.S. Grewal</p>
+            <span class="feat-tag">Bestseller</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/science.jpg' %}" alt="Science"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Science</span>
+            <h3>Applied Physics</h3>
+            <p class="feat-author">H.K. Dass</p>
+            <span class="feat-tag">Popular</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/business analysis.jpg' %}" alt="Business"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Business</span>
+            <h3>Business Analysis</h3>
+            <p class="feat-author">Paul Harmon</p>
+            <span class="feat-tag">In Demand</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/arts.jpg' %}" alt="Arts"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Arts</span>
+            <h3>Fine Arts &amp; Design</h3>
+            <p class="feat-author">Various Authors</p>
+            <span class="feat-tag">Creative</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/history.jpg' %}" alt="History"></div>
+          <div class="feat-body">
+            <span class="feat-subject">History</span>
+            <h3>World History</h3>
+            <p class="feat-author">William J. Duiker</p>
+            <span class="feat-tag">Classic</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/web development.jpg' %}" alt="Web Dev"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Computer Science</span>
+            <h3>Web Development</h3>
+            <p class="feat-author">Jon Duckett</p>
+            <span class="feat-tag">Must Read</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/harry potter.jpeg' %}" alt="Harry Potter"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Arts &amp; Humanities</span>
+            <h3>Harry Potter Vol.1</h3>
+            <p class="feat-author">J.K. Rowling</p>
+            <span class="feat-tag">Fan Favourite</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-img"><img src="{% static 'images/harry potter1.jpeg' %}" alt="Harry Potter 2"></div>
+          <div class="feat-body">
+            <span class="feat-subject">Arts &amp; Humanities</span>
+            <h3>Harry Potter Vol.2</h3>
+            <p class="feat-author">J.K. Rowling</p>
+            <span class="feat-tag">Fan Favourite</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <button class="feat-arrow feat-next" id="featNext">&#8250;</button>
+  </div>
+</section>
+
+<!-- ===================== SEARCH & FILTER ===================== -->
+<section id="books" class="books-section reveal">
+  <div class="section-header">
+    <h2>Available Textbooks</h2>
+    <p>
+      {% if books %}
+        <span class="result-count">{{ books|length }} book{{ books|length|pluralize }}</span> available
+      {% else %}No books match your filters{% endif %}
+    </p>
+  </div>
+
+  <form method="get" action="/" class="filter-bar">
+    <input type="text" name="search" placeholder="🔍  Search title, author…" value="{{ search }}">
+    <select name="subject">
+      <option value="all" {% if subject == "all" %}selected{% endif %}>All Subjects</option>
+      {% for val, label in subjects %}
+      <option value="{{ val }}" {% if subject == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="condition">
+      <option value="all" {% if condition == "all" %}selected{% endif %}>Any Condition</option>
+      <option value="new" {% if condition == "new" %}selected{% endif %}>New</option>
+      <option value="like_new" {% if condition == "like_new" %}selected{% endif %}>Like New</option>
+      <option value="good" {% if condition == "good" %}selected{% endif %}>Good</option>
+      <option value="fair" {% if condition == "fair" %}selected{% endif %}>Fair</option>
+    </select>
+    <button type="submit" class="btn-search">Search</button>
+    {% if search or subject != "all" or condition != "all" %}
+    <a href="/" class="btn-clear">✕ Clear</a>
+    {% endif %}
+  </form>
+
+  {% if books %}
+  <div class="book-grid stagger-grid">
+    {% for book in books %}
+    <div class="book-card stagger-item">
+      <div class="book-img-wrap">
+        {% if book.image %}
+        <img src="{{ book.image.url }}" alt="{{ book.title }}">
+        {% else %}
+        <div class="book-img-placeholder">📖</div>
+        {% endif %}
+        <span class="condition-badge condition-{{ book.condition }}">{{ book.get_condition_display }}</span>
+        <div class="book-card-hover-overlay">
+          {% if book.contact %}
+          <a class="hover-contact-btn" href="mailto:{{ book.contact }}">✉ Contact Seller</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="book-card-body">
+        <span class="book-subject">{{ book.get_subject_display }}</span>
+        <h3>{{ book.title }}</h3>
+        <p class="book-author">by {{ book.author }}</p>
+        {% if book.description %}
+        <p class="book-desc">{{ book.description|truncatechars:75 }}</p>
+        {% endif %}
+        <div class="book-footer">
+          <span class="book-price">₹{{ book.price|floatformat:0 }}</span>
+          {% if book.contact %}
+          <a class="contact-btn" href="mailto:{{ book.contact }}">Contact</a>
+          {% endif %}
+        </div>
+        <p class="book-meta">by {{ book.seller.first_name|default:book.seller.username }} · {{ book.created_at|timesince }} ago</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <h3>No books found</h3>
+    <p>Try a different search, or <a href="{% url 'sell' %}">list a book</a> yourself.</p>
+  </div>
+  {% endif %}
+</section>
+
+<!-- ===================== MARQUEE TICKER ===================== -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>📚 Engineering Mathematics <span class="ticker-dot">·</span></span>
+    <span>💻 Data Structures &amp; Algorithms <span class="ticker-dot">·</span></span>
+    <span>⚡ Electric Circuits <span class="ticker-dot">·</span></span>
+    <span>🔬 Physics by HC Verma <span class="ticker-dot">·</span></span>
+    <span>📐 Discrete Maths <span class="ticker-dot">·</span></span>
+    <span>🌐 Computer Networks <span class="ticker-dot">·</span></span>
+    <span>💼 Principles of Management <span class="ticker-dot">·</span></span>
+    <span>🎨 Arts &amp; Design Fundamentals <span class="ticker-dot">·</span></span>
+    <span>📜 History of Modern India <span class="ticker-dot">·</span></span>
+    <span>🧪 Chemistry by P. Atkins <span class="ticker-dot">·</span></span>
+    <!-- repeat for seamless loop -->
+    <span>📚 Engineering Mathematics <span class="ticker-dot">·</span></span>
+    <span>💻 Data Structures &amp; Algorithms <span class="ticker-dot">·</span></span>
+    <span>⚡ Electric Circuits <span class="ticker-dot">·</span></span>
+    <span>🔬 Physics by HC Verma <span class="ticker-dot">·</span></span>
+    <span>📐 Discrete Maths <span class="ticker-dot">·</span></span>
+    <span>🌐 Computer Networks <span class="ticker-dot">·</span></span>
+    <span>💼 Principles of Management <span class="ticker-dot">·</span></span>
+  </div>
+</div>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="how-it-works reveal">
+  <h2>How BookBazr works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon-circle">🔍</div>
+      <h3>Browse</h3>
+      <p>Search for the textbook you need by title, author, or subject.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-icon-circle">📩</div>
+      <h3>Contact</h3>
+      <p>Reach out to the seller directly via email or phone.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-icon-circle">🤝</div>
+      <h3>Exchange</h3>
+      <p>Meet on campus. No apps, no fees, no waiting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BANNER ===================== -->
+<section class="cta-banner reveal">
+  <div class="cta-banner-inner">
+    <div>
+      <h2>Have books collecting dust?</h2>
+      <p>List them in 2 minutes and let another student benefit.</p>
+    </div>
+    <a href="{% url 'sell' %}" class="btn-primary">Sell a Book →</a>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Wanted Books | BookBazr{% endblock %}
+{% block content %}
+
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h1>Looking for a Book?</h1>
+            <p>Post a request and let other students with that book find you.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="book-form">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="title">Book Title <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="Book you're looking for" required>
+                </div>
+                <div class="form-group">
+                    <label for="author">Author</label>
+                    <input type="text" id="author" name="author" placeholder="Author name (optional)">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject">
+                        {% for val, label in subjects %}
+                        <option value="{{ val }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="max_price">Max Budget (₹)</label>
+                    <input type="number" id="max_price" name="max_price" placeholder="e.g. 200" min="0">
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="contact">Your Contact <span class="required">*</span></label>
+                <input type="text" id="contact" name="contact" placeholder="Email or phone so sellers can reach you" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="description">Additional Notes</label>
+                <textarea id="description" name="description" rows="2" placeholder="Edition preferences, condition requirements…"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Post Request</button>
+        </form>
+    </div>
+</section>
+
+<!-- Request list -->
+<section class="req-list-section">
+    <div class="section-header">
+        <h2>Books Students Are Looking For</h2>
+        <p>{{ book_requests|length }} active request{{ book_requests|length|pluralize }}</p>
+    </div>
+
+    {% if book_requests %}
+    <div class="req-grid">
+        {% for rq in book_requests %}
+        <div class="req-card">
+            <div class="req-card-top">
+                <span class="book-subject">{{ rq.get_subject_display }}</span>
+                {% if rq.max_price %}
+                <span class="req-budget">Budget: ₹{{ rq.max_price|floatformat:0 }}</span>
+                {% endif %}
+            </div>
+            <h3>{{ rq.title }}</h3>
+            {% if rq.author %}<p class="book-author">by {{ rq.author }}</p>{% endif %}
+            {% if rq.description %}<p class="req-desc">{{ rq.description }}</p>{% endif %}
+            <div class="req-footer">
+                <span class="req-user">👤 {{ rq.user.first_name|default:rq.user.username }}</span>
+                {% if rq.contact %}
+                <a class="contact-btn" href="mailto:{{ rq.contact }}">Respond</a>
+                {% endif %}
+            </div>
+            <small class="req-date">{{ rq.created_at|timesince }} ago</small>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>No active requests yet</h3>
+        <p>Be the first to post a book request!</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

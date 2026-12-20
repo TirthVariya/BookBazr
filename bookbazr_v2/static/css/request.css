@@ -1,0 +1,115 @@
+/* ===== Request Page Layout ===== */
+
+.request-section {
+    max-width: 700px;
+    margin: 60px auto 40px;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.request-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* ===== Form Styling ===== */
+
+.request-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.request-section input,
+.request-section textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.request-section textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.request-section input[type="file"] {
+    border: none;
+    padding: 6px 0;
+}
+
+.request-section button {
+    padding: 12px;
+    background-color: #b38700;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.request-section button:hover {
+    background-color: #9a7400;
+}
+
+/* ===== Messages ===== */
+
+.message {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #e6ffea;
+    color: #2e7d32;
+}
+
+.message.error {
+    background: #ffe6e6;
+    color: #b71c1c;
+}
+
+/* ===== Request List ===== */
+
+.req-list {
+    max-width: 700px;
+    margin: 20px auto 60px;
+}
+
+.req-list h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.req-card {
+    background: #fff;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.req-card strong {
+    font-size: 17px;
+    color: #333;
+}
+
+.req-card span {
+    color: #555;
+    font-size: 14px;
+}
+
+.req-card p {
+    margin: 8px 0;
+    color: #444;
+}
+
+.req-card small {
+    color: #777;
+}

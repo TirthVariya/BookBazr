@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookBazr{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-top-rule"></div>
+    <nav class="navbar">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-hamburger">&#9776;</label>
+        <div class="nav-links nav-left">
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Browse</a>
+            <a href="{% url 'request' %}" class="{% if request.resolver_match.url_name == 'request' %}active{% endif %}">Wanted</a>
+            <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+        </div>
+        <a class="logo" href="{% url 'home' %}">
+            <span class="logo-crest">✦</span>
+            <span class="logo-text">BookBazr</span>
+            <span class="logo-sub">Est. MMXXV &middot; GEC Bhavnagar</span>
+        </a>
+        <div class="nav-links nav-right">
+            {% if user.is_authenticated %}
+                <div class="nav-user">
+                    <span class="nav-greeting">{{ user.first_name|default:user.username }} &#9662;</span>
+                    <div class="nav-dropdown">
+                        <a href="{% url 'my_listings' %}">My Listings</a>
+                        <a href="{% url 'logout' %}">Sign Out</a>
+                    </div>
+                </div>
+                <a href="{% url 'sell' %}" class="nav-sell-btn">List a Book</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="nav-login-btn">Sign In</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="header-bottom-rule">
+        <span class="rule-ornament">&#10087;</span>
+    </div>
+</header>
+
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="flash-msg flash-{{ message.tags }}">
+        {{ message }}
+        <button onclick="this.parentElement.remove()">&times;</button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+    <div class="footer-rule-top">
+        <span class="footer-ornament">&#10087;</span>
+    </div>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">BookBazr</div>
+            <p class="footer-tagline"><em>A marketplace for scholarly minds</em></p>
+            <p class="footer-sub">Buy, sell &amp; swap textbooks directly<br>with your college peers. No fees.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigate</h4>
+            <a href="{% url 'home' %}">Browse Books</a>
+            <a href="{% url 'sell' %}">List a Book</a>
+            <a href="{% url 'request' %}">Wanted Books</a>
+            <a href="{% url 'about' %}">About Us</a>
+        </div>
+        <div class="footer-col">
+            <h4>Account</h4>
+            {% if user.is_authenticated %}
+            <a href="{% url 'my_listings' %}">My Listings</a>
+            <a href="{% url 'logout' %}">Sign Out</a>
+            {% else %}
+            <a href="{% url 'login' %}">Sign In</a>
+            <a href="{% url 'login' %}">Create Account</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 BookBazr &middot; Government Engineering College Bhavnagar &middot; Made with &#9825; by 3rd Year IT Students</p>
+    </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

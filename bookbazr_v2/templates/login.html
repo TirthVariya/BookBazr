@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign In | BookBazr{% endblock %}
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <span class="auth-crest">✦ ✦ ✦</span>
+            <div class="auth-title">BookBazr</div>
+            <p class="auth-subtitle">Student Textbook Marketplace &mdash; GEC Bhavnagar</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button id="tab-in" class="auth-tab active" type="button">Sign In</button>
+            <button id="tab-up" class="auth-tab" type="button">Register</button>
+        </div>
+
+        <div class="auth-form-wrap">
+            <!-- Sign In -->
+            <form method="POST" id="form-in" class="auth-form active">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="signin">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+
+            <!-- Sign Up -->
+            <form method="POST" id="form-up" class="auth-form">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="signup">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Your full name" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" name="password" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" placeholder="Repeat password" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const tabIn = document.getElementById('tab-in');
+const tabUp = document.getElementById('tab-up');
+const formIn = document.getElementById('form-in');
+const formUp = document.getElementById('form-up');
+tabIn.onclick = () => { tabIn.classList.add('active'); tabUp.classList.remove('active'); formIn.classList.add('active'); formUp.classList.remove('active'); };
+tabUp.onclick = () => { tabUp.classList.add('active'); tabIn.classList.remove('active'); formUp.classList.add('active'); formIn.classList.remove('active'); };
+</script>
+{% endblock %}

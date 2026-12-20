@@ -1,0 +1,64 @@
+/* ===============================
+   ABOUT PAGE STYLES
+=============================== */
+
+/* Container for the About section */
+.about {
+    max-width: 900px;             /* Keep content readable on wide screens */
+    margin: 40px auto;            /* Center the section */
+    padding: 20px;
+    background: white;            /* White background for contrast */
+    border-radius: 10px;          /* Rounded corners */
+    box-shadow: 0 4px 25px rgba(0,0,0,0.08); /* Soft shadow for depth */
+}
+
+/* Main heading */
+.about h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: #222;                  
+    font-weight: bold;
+}
+
+/* Paragraph styling */
+.about p {
+    font-size: 1rem;
+    color: #444;                  
+    margin-bottom: 15px;
+    line-height: 1.6;             
+}
+
+/* Subheadings */
+.about h2 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #a67c00;               
+    font-size: 1.3rem;
+}
+
+/* Lists inside about section */
+.about ul {
+    margin: 10px 0 20px 25px;     
+    list-style: disc;
+}
+
+.about ul li {
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+/* Responsive Design for Mobile Devices */
+@media (max-width: 768px) {
+    .about {
+        margin: 20px 10px;        
+        padding: 15px;
+    }
+    .about h1 {
+        font-size: 1.5rem;
+    }
+    .about h2 {
+        font-size: 1.1rem;
+    }
+}
