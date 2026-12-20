@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BookBazr</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}?v=2">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="navbar">
+            <div class="logo">BookBazr</div>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'add_book' %}">Add Book</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                    <span class="user">Hi, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="login-btn">Login</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <main class="page-content auth-page login-container">
+            <div class="form-box">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="tabs">
+                    <button id="tab-in" class="active" type="button">Sign In</button>
+                    <button id="tab-up" type="button">Sign Up</button>
+                </div>
+
+                <form method="POST" id="form-in" class="auth-form active">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="signin">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit" class="primary-btn">Login</button>
+                </form>
+
+                <form method="POST" id="form-up" class="auth-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="signup">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="text" name="first_name" placeholder="First Name" required>
+                    <input type="text" name="last_name" placeholder="Last Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                    <button type="submit" class="primary-btn">Register</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const tabIn = document.getElementById("tab-in");
+        const tabUp = document.getElementById("tab-up");
+        const formIn = document.getElementById("form-in");
+        const formUp = document.getElementById("form-up");
+
+        tabIn.onclick = () => {
+            tabIn.classList.add("active");
+            tabUp.classList.remove("active");
+            formIn.classList.add("active");
+            formUp.classList.remove("active");
+        };
+
+        tabUp.onclick = () => {
+            tabUp.classList.add("active");
+            tabIn.classList.remove("active");
+            formUp.classList.add("active");
+            formIn.classList.remove("active");
+        };
+    </script>
+</body>
+</html>

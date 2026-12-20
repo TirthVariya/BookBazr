@@ -1,0 +1,11 @@
+.about {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.about ul {
+    margin: 0 0 22px;
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 1.8;
+}

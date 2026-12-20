@@ -1,0 +1,324 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+
+  /* Sticky footer fix */
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1;
+  padding: 40px 20px;
+  background: #f8fafc;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #a67c00;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px #a67c00;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  color: #555;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background-color: #a67c00;
+  color: #ffffff;
+}
+
+.login-btn {
+  background: #a67c00;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background: #cf9a14;
+}
+
+/* ===== RESPONSIVE NAVBAR ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  .nav-links a {
+    margin: 0;
+    padding: 10px 0;
+    width: 100%;
+  }
+
+  .login-btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 8px;
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  padding: 15px 20px;
+  background-color: #222;
+  color: #ccc;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   HEADINGS & SECTIONS
+========================= */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: #444;
+}
+
+section {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+/* =========================
+   CAROUSEL
+========================= */
+.carousel {
+  width: 100%;
+  max-width: 1200px;
+  height: 380px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 4px 20px #a67c00;
+}
+
+.carousel-slide {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.carousel-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+}
+
+.carousel-dots button.active {
+  background: #333;
+}
+
+/* =========================
+   SEARCH FILTER
+========================= */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(166,124,0,0.05);
+  max-width: 600px;
+  margin: 0 auto 32px auto;
+}
+
+.search-form input,
+.search-form select {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-form button {
+  padding: 10px 18px;
+  background: linear-gradient(92deg, #a67c00, #dfba3d);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* =========================
+   BOOK GRID
+========================= */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  padding: 16px;
+}
+
+.book-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.book-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.book-card h3 {
+  font-size: 1.2rem;
+  color: #a67c00;
+}
+
+.book-card .author {
+  color: #555;
+}
+
+.book-card .desc {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.contact-btn {
+  margin-top: 10px;
+  padding: 8px 17px;
+  background: #a67c00;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* =========================
+   RESPONSIVE GRID
+========================= */
+@media (max-width: 700px) {
+  .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel {
+    height: 240px;
+  }
+}
+
+
+
+/* 
+    FOR ADD_BOOK.html  */
+
+
+/* .request-section {
+    max-width: 700px;
+    margin: 60px auto 40px;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.request-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.request-section input,
+.request-section textarea,
+.request-section select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+} */

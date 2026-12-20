@@ -1,0 +1,136 @@
+/* request.css reset and form base styles */
+
+/* Reset form-specific defaults */
+.req-form,
+.req-form form,
+.req-form form input,
+.req-form form textarea,
+.req-form form select,
+.req-form form button,
+.req-form form label,
+.req-form .message {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    vertical-align: baseline;
+    box-sizing: border-box;
+}
+
+.req-form {
+    width: min(720px, 100%);
+    margin: 0 auto;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.section-heading p {
+    margin: 0;
+    font-size: 16px;
+    color: #58616a;
+}
+
+.req-form form {
+    display: grid;
+    gap: 16px;
+}
+
+.req-form form input,
+.req-form form textarea,
+.req-form form select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #fdfdfd;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.req-form form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.req-form form input:focus,
+.req-form form textarea:focus,
+.req-form form select:focus {
+    outline: none;
+    border-color: #a67c00;
+    box-shadow: 0 0 0 3px rgba(166, 124, 0, 0.12);
+}
+
+.req-form form input[type="file"] {
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+}
+
+.req-form form button {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #a67c00;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.req-form form button:hover {
+    background: #a67c00;
+    transform: translateY(-1px);
+}
+
+.message {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(88, 124, 114, 0.12);
+    color: #355d56;
+}
+
+.message.error {
+    background: rgba(167, 62, 44, 0.12);
+    color: #8d3525;
+}
+
+@media (max-width: 560px) {
+    .req-form {
+        padding: 20px;
+        margin: 16px;
+        border-radius: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .req-form form {
+        gap: 14px;
+    }
+
+    .req-form form input,
+    .req-form form textarea,
+    .req-form form select,
+    .req-form form button {
+        font-size: 15px;
+    }
+}
